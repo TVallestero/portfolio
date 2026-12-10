@@ -81,6 +81,19 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 700; letter-spacing: -0
 .stat span { font-size: 0.9rem; color: var(--muted); }
 .tools { font-size: 0.92rem; color: var(--muted); margin-top: 6px; }
 
+.b h3 { font-size: 1.15rem; font-weight: 700; margin: 26px 0 8px; }
+.b .cols h3:first-child { margin-top: 0; }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.gallery figure, .early figure { margin: 0; min-width: 0; display: grid; gap: 6px; align-content: start; }
+.gallery img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.gallery .wide { grid-column: 1 / -1; }
+.gallery figcaption, .early figcaption { font-size: 0.8rem; color: var(--muted); }
+.early { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 24px; }
+.early p { font-size: 0.95rem; color: var(--muted); }
+.early .row { background: var(--blue-plate); border-radius: 14px; padding: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: center; }
+.early img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.early .row figcaption { color: #4d535b; }
+
 @media (max-width: 720px) {
   .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -89,6 +102,8 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 700; letter-spacing: -0
   .plate { padding: 18px; }
 }
 @media (max-width: 460px) {
+  .gallery { grid-template-columns: minmax(0, 1fr); }
+  .early .row { grid-template-columns: minmax(0, 1fr); }
   .p-red { grid-template-columns: minmax(0, 1fr); }
   .p-red figure:first-child img { max-height: 380px; }
 }
@@ -104,7 +119,7 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 700; letter-spacing: -0
     </div>
     <nav class="jump" aria-label="Projects">
       <a class="r" href="#armin">ARMin arm</a>
-      <a class="b" href="#spinner">Drum spinner</a>
+      <a class="b" href="#spinner">WilliNilli</a>
     </nav>
   </header>
 
@@ -143,38 +158,83 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 700; letter-spacing: -0
   <article class="proj b" id="spinner">
     <div class="plate p-blue">
       <figure>
-        <img src="bot-asm.jpg" alt="Chassis with forks and drum assembled" width="787" height="590">
-        <figcaption>Chassis, forks, and drum assembled</figcaption>
+        <img src="wn-cad-iso.jpg" alt="WilliNilli CAD model with drum, forks and side plates" width="1135" height="760">
+        <figcaption>Final CAD</figcaption>
       </figure>
       <div class="stack">
         <figure>
-          <img src="bot-chassis.jpg" alt="Chassis V2 with forks and side plates" width="787" height="590">
-          <figcaption>Chassis V2</figcaption>
+          <img src="wn-cad-front.jpg" alt="Front view of the drum between its two uprights" width="1000" height="423">
+          <figcaption>Front view: drum between the uprights</figcaption>
         </figure>
         <figure>
-          <img src="bot-drum.jpg" alt="Hollow drum weapon" width="713" height="590">
-          <figcaption>Drum</figcaption>
+          <img src="wn-cad-top.jpg" alt="Top view showing battery, Malenki, drive motors and wheels in the chassis" width="743" height="865">
+          <figcaption>Top view: electronics bay and drive</figcaption>
         </figure>
       </div>
     </div>
 
     <div class="title">
-      <h2>1 lb drum spinner</h2>
-      <span class="when">Fall 2026 – present · RoboJackets BattleBots</span>
+      <h2>WilliNilli, 1 lb drum spinner</h2>
+      <span class="when">Fall 2026 · RoboJackets BattleBots, Plant team</span>
     </div>
 
     <div class="cols">
       <div>
-        <p>I'm the mechanical engineer on our team's 1 lb bot, so I picked the archetype and I'm designing the chassis and weapon. We went with a vertical drum spinner. The rules only allow PLA for the structure, so every part is designed to be printed.</p>
-        <p>Chassis V2 is a single part studio with the frame, both side plates, and both forks, which keeps everything lined up when I change a dimension. The frame is shelled out to save weight, the left and right sides are mirrored, and the edges that take hits are filleted or chamfered. The drum is a hollow PLA cylinder with a motor slot and a bearing slot cut in.</p>
+        <p>WilliNilli is our team's 1 lb vertical drum spinner for RoboJackets' Plant class, where the structure has to be printed in PLA. As the team's mechanical engineer, I picked the archetype and designed the chassis and weapon. We won the club's in-house competition, finishing first out of 11 teams.</p>
 
-        <p class="tools">Onshape · 3D printing</p>
+        <h3>The design</h3>
+        <p>The drum spins between two printed uprights at the front, driven by a brushless motor at one end. Behind it, the center bay holds the 2S LiPo and the Malenki, which works as both the receiver and the drive controller. Each side has a drive motor and wheel in its own pocket. Two forks bolted to the side plates sit low at the front to get under opponents and lift them into the drum. The build photos below show the bot running a full-width wedge in place of the forks.</p>
+
+        <h3>Printing for impact</h3>
+        <p>Since PLA is the only structural material allowed, how a part is printed matters as much as how it's shaped. A printed part is weakest between its layers, so we oriented the chassis on the print bed to keep hits from splitting it along its layer lines, and printed it at 20% infill to save weight. The parts that take or deal hits directly, which are the wedge, forks and drum, were printed solid.</p>
+
+        <h3>Electronics</h3>
+        <p>We soldered and wired the whole electrical system ourselves: the Malenki, the weapon ESC, the brushless weapon motor, both drive motors and the power switch. Everything packs into the center bay, and the finished bot weighed 0.85 lb against the 1 lb limit.</p>
+
+        <h3>What broke</h3>
+        <p>Competition showed us two failure modes. The standard PLA chassis wasn't tough enough under hits, so we're rebuilding it in PLA+. The fork and wedge attachment points also didn't have enough material around them, so those mounts are being reinforced.</p>
+
+        <p class="tools">Onshape · Autodesk Inventor · 3D printing · soldering</p>
       </div>
       <aside class="side">
-        <div class="stat"><strong>1 lb</strong><span>weight class, PLA-only structure</span></div>
-        <div class="stat"><strong>5.4 × 5.0 in</strong><span>chassis footprint, 1.4 in tall</span></div>
-        <div class="stat"><strong>238 g</strong><span>of 454 g used by structure and weapon</span></div>
+        <div class="stat"><strong>1st of 11</strong><span>teams at the RoboJackets in-house Plant competition</span></div>
+        <div class="stat"><strong>0.85 lb</strong><span>finished weight, 1 lb limit</span></div>
+        <div class="stat"><strong>20% / 100%</strong><span>infill on the chassis / wedge, forks and drum</span></div>
       </aside>
+    </div>
+
+    <div class="gallery">
+      <figure>
+        <img src="wn-build.jpg" alt="Printed WilliNilli with drum and full-width wedge on a workbench" width="1000" height="1333" loading="lazy">
+        <figcaption>The printed bot with the wedge fitted</figcaption>
+      </figure>
+      <figure>
+        <img src="wn-build-top.jpg" alt="Top-down view of the open electronics bay with battery and wiring" width="1000" height="1333" loading="lazy">
+        <figcaption>Electronics bay, lid off</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="wn-team.jpg" alt="Four Plant team members holding WilliNilli in the RoboJackets shop" width="1400" height="1050" loading="lazy">
+        <figcaption>The Plant team with WilliNilli</figcaption>
+      </figure>
+    </div>
+
+    <div class="early">
+      <h3>Early concept</h3>
+      <p>The first version was in Onshape. I built it as a single part studio with the frame, both side plates and both forks, so everything stayed lined up when I changed a dimension.</p>
+      <div class="row">
+        <figure>
+          <img src="bot-asm.jpg" alt="Early chassis with forks and drum assembled" width="787" height="590" loading="lazy">
+          <figcaption>Early assembly</figcaption>
+        </figure>
+        <figure>
+          <img src="bot-chassis.jpg" alt="Early chassis V2 with forks and side plates" width="787" height="590" loading="lazy">
+          <figcaption>Chassis V2</figcaption>
+        </figure>
+        <figure>
+          <img src="bot-drum.jpg" alt="First hollow drum" width="713" height="590" loading="lazy">
+          <figcaption>First drum</figcaption>
+        </figure>
+      </div>
     </div>
   </article>
 </div>
