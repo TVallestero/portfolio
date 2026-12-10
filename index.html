@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
-/* Layout: one column. Each project opens on a full-width tinted plate in its model's own color (red arm, blue bot), renders multiplied onto it, then text + a numbers sidebar. */
+/* One column. Each project opens on a full-width tinted plate in its model's own color (blue bot, red arm), renders multiplied onto it, then text + a spec sidebar. */
 :root {
   --bg: #FFFFFF;
   --text: #17191C;
@@ -34,30 +34,38 @@
 }
 
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--text); font-family: var(--body); font-size: 17px; line-height: 1.65; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); font-size: 17px; line-height: 1.65; }
 .page {
   max-width: 920px; margin: 0 auto;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 56px 96px;
+  padding-block: 56px 40px;
 }
 h1, h2, h3 { font-family: var(--head); margin: 0; line-height: 1.1; text-wrap: balance; }
 p { margin: 0 0 14px; max-width: 64ch; }
-ul { margin: 0; padding-left: 20px; }
-
-/* header */
-.top { display: flex; justify-content: space-between; align-items: end; gap: 16px 32px; flex-wrap: wrap; margin-bottom: 56px; }
-h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 700; letter-spacing: -0.02em; }
-.intro { color: var(--muted); margin: 10px 0 0; }
-.email { font-weight: 600; user-select: all; overflow-wrap: anywhere; }
-.jump { display: flex; gap: 18px; font-size: 0.95rem; }
-.jump a { color: var(--text); text-decoration: none; border-bottom: 2px solid var(--line); padding-bottom: 2px; }
-.jump a.r:hover { border-color: var(--red); }
-.jump a.b:hover { border-color: var(--blue); }
+a { color: inherit; }
 a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
+/* header */
+.top { margin-bottom: 40px; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 700; letter-spacing: -0.02em; }
+.intro { margin: 12px 0 0; max-width: 52ch; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 14px; font-size: 0.95rem; }
+.links a { text-decoration: none; border-bottom: 2px solid var(--line); padding-bottom: 1px; }
+.links a:hover { border-color: var(--text); }
+.links .email { font-weight: 600; overflow-wrap: anywhere; }
+
+/* project index */
+.index { border-top: 2px solid var(--text); margin-bottom: 72px; }
+.index a { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.index .n { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.index .name { font-family: var(--head); font-weight: 700; font-size: 1.15rem; }
+.index .ctx { color: var(--muted); font-size: 0.92rem; text-align: right; }
+.index a.b:hover .name { color: var(--blue); }
+.index a.r:hover .name { color: var(--red); }
+
 /* project */
-.proj { margin-bottom: 88px; scroll-margin-top: 24px; }
+.proj { margin-bottom: 96px; scroll-margin-top: 24px; }
 .plate { border-radius: 14px; padding: 28px; display: grid; gap: 20px; margin-bottom: 30px; }
 .plate img { display: block; width: 100%; height: auto; max-width: 100%; mix-blend-mode: multiply; }
 .plate figure { margin: 0; min-width: 0; display: grid; gap: 6px; }
@@ -67,11 +75,12 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .p-blue { background: var(--blue-plate); grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; }
 .p-blue .stack { display: grid; gap: 18px; min-width: 0; }
 
-.title { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 20px; flex-wrap: wrap; margin-bottom: 18px; }
+.title { display: flex; justify-content: space-between; align-items: flex-end; gap: 6px 20px; flex-wrap: wrap; margin-bottom: 18px; }
+.num { display: block; font-family: var(--body); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em; margin-bottom: 6px; }
 h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 700; letter-spacing: -0.01em; }
 .when { color: var(--muted); font-size: 0.95rem; }
-.r h2 { color: var(--red); }
-.b h2 { color: var(--blue); }
+.r h2, .r .num { color: var(--red); }
+.b h2, .b .num { color: var(--blue); }
 
 .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); gap: 40px; }
 .side { display: grid; gap: 18px; align-content: start; border-left: 1px solid var(--line); padding-left: 24px; }
@@ -81,8 +90,14 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 700; letter-spacing: -0
 .stat span { font-size: 0.9rem; color: var(--muted); }
 .tools { font-size: 0.92rem; color: var(--muted); margin-top: 6px; }
 
-.b h3 { font-size: 1.15rem; font-weight: 700; margin: 26px 0 8px; }
-.b .cols h3:first-child { margin-top: 0; }
+.specs { margin: 0; font-size: 0.9rem; }
+.specs div { display: grid; gap: 1px; padding: 8px 0; border-top: 1px solid var(--line); }
+.specs dt { color: var(--muted); font-size: 0.8rem; }
+.specs dd { margin: 0; }
+
+h3 { font-size: 1.15rem; font-weight: 700; margin: 26px 0 8px; }
+.cols h3:first-child { margin-top: 0; }
+
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
 .gallery figure, .early figure { margin: 0; min-width: 0; display: grid; gap: 6px; align-content: start; }
 .gallery img { display: block; width: 100%; height: auto; border-radius: 10px; }
@@ -94,12 +109,20 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 700; letter-spacing: -0
 .early img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
 .early .row figcaption { color: #4d535b; }
 
+/* footer */
+.foot { border-top: 2px solid var(--text); padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; font-size: 0.9rem; color: var(--muted); }
+.foot nav { display: flex; gap: 18px; flex-wrap: wrap; }
+.foot a { text-decoration: none; }
+.foot a:hover { color: var(--text); }
+
 @media (max-width: 720px) {
   .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
   .p-blue { grid-template-columns: minmax(0, 1fr); }
   .p-blue .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .plate { padding: 18px; }
+  .index a { grid-template-columns: 2.2rem minmax(0, 1fr); }
+  .index .ctx { grid-column: 2; text-align: left; }
 }
 @media (max-width: 460px) {
   .gallery { grid-template-columns: minmax(0, 1fr); }
@@ -113,68 +136,40 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 700; letter-spacing: -0
 
 <div class="page">
   <header class="top">
-    <div>
-      <h1>Tristan Vallestero</h1>
-      <p class="intro">Mechanical Engineering, Georgia Tech '29 · <span class="email">tvallestero3@gatech.edu</span></p>
+    <h1>Tristan Vallestero</h1>
+    <p class="intro">Mechanical Engineering at Georgia Tech, class of 2029. I design and build robots and prosthetic hardware: CAD, 3D printing, and a lot of hands-on assembly.</p>
+    <div class="links">
+      <a class="email" href="mailto:tvallestero3@gatech.edu">tvallestero3@gatech.edu</a>
+      <a href="https://www.linkedin.com/in/tristan-vallestero/">LinkedIn</a>
+      <a href="https://github.com/TVallestero">GitHub</a>
     </div>
-    <nav class="jump" aria-label="Projects">
-      <a class="r" href="#armin">ARMin arm</a>
-      <a class="b" href="#spinner">WilliNilli</a>
-    </nav>
   </header>
 
-  <article class="proj r" id="armin">
-    <div class="plate p-red">
-      <figure>
-        <img src="ara-arm.jpg" alt="Full ARMin arm assembly on its base" width="488" height="1012">
-        <figcaption>Full arm assembly</figcaption>
-      </figure>
-      <figure>
-        <img src="ara-finger.jpg" alt="Two-joint finger assembly" width="787" height="570">
-        <figcaption>Finger assembly</figcaption>
-      </figure>
-    </div>
-
-    <div class="title">
-      <h2>ARMin robotic arm</h2>
-      <span class="when">Summer 2026 · Research internship</span>
-    </div>
-
-    <div class="cols">
-      <div>
-        <p>ARMin is a low-cost robotic arm built as a proof of concept for prosthetics. I designed the fingers, researched cheaper materials for upper-arm prosthetics, and printed and assembled the prototype.</p>
-        <p>Each finger has two joints. The links are 3D printed and pinned together with socket-head cap screws, and a tendon pulls the finger closed, which keeps the actuators out of the finger itself. I adapted the same design into separate subassemblies for the index/ring, middle, pinky, and thumb.</p>
-        <p>The full arm is a 3-DOF assembly made of a base that holds the electronics, the bicep, a 2-DOF elbow, the forearm, and the hand.</p>
-        <p class="tools">Onshape · 3D printing · assembly · technical writing</p>
-      </div>
-      <aside class="side">
-        <div class="stat"><strong>97%</strong><span>cheaper than an industry-standard prosthetic</span></div>
-        <div class="stat"><strong>21 pages</strong><span>research report on low-cost prosthetic materials</span></div>
-        <div class="stat"><strong>Best Poster</strong><span>STEM C² Conference</span></div>
-      </aside>
-    </div>
-  </article>
+  <nav class="index" aria-label="Projects">
+    <a class="b" href="#spinner"><span class="n">01</span><span class="name">WilliNilli</span><span class="ctx">Combat robot · Fall 2026</span></a>
+    <a class="r" href="#armin"><span class="n">02</span><span class="name">ARMin robotic arm</span><span class="ctx">Research internship · Summer 2026</span></a>
+  </nav>
 
   <article class="proj b" id="spinner">
     <div class="plate p-blue">
       <figure>
         <img src="wn-cad-iso.jpg" alt="WilliNilli CAD model with drum, forks and side plates" width="1135" height="760">
-        <figcaption>Final CAD</figcaption>
+        <figcaption>Fig. 1 · Final CAD</figcaption>
       </figure>
       <div class="stack">
         <figure>
           <img src="wn-cad-front.jpg" alt="Front view of the drum between its two uprights" width="1000" height="423">
-          <figcaption>Front view: drum between the uprights</figcaption>
+          <figcaption>Fig. 2 · Front view, drum between the uprights</figcaption>
         </figure>
         <figure>
           <img src="wn-cad-top.jpg" alt="Top view showing battery, Malenki, drive motors and wheels in the chassis" width="743" height="865">
-          <figcaption>Top view: electronics bay and drive</figcaption>
+          <figcaption>Fig. 3 · Top view, electronics bay and drive</figcaption>
         </figure>
       </div>
     </div>
 
     <div class="title">
-      <h2>WilliNilli, 1 lb drum spinner</h2>
+      <h2><span class="num">01</span>WilliNilli, 1 lb drum spinner</h2>
       <span class="when">Fall 2026 · RoboJackets BattleBots, Plant team</span>
     </div>
 
@@ -198,23 +193,30 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 700; letter-spacing: -0
       </div>
       <aside class="side">
         <div class="stat"><strong>1st of 11</strong><span>teams at the RoboJackets in-house Plant competition</span></div>
-        <div class="stat"><strong>0.85 lb</strong><span>finished weight, 1 lb limit</span></div>
-        <div class="stat"><strong>20% / 100%</strong><span>infill on the chassis / wedge, forks and drum</span></div>
+        <dl class="specs">
+          <div><dt>Class</dt><dd>1 lb Plant, PLA-only structure</dd></div>
+          <div><dt>Weapon</dt><dd>Vertical drum, brushless motor</dd></div>
+          <div><dt>Drive</dt><dd>Two gearmotors, Malenki</dd></div>
+          <div><dt>Power</dt><dd>2S LiPo, 350 mAh</dd></div>
+          <div><dt>Weight</dt><dd>0.85 lb</dd></div>
+          <div><dt>Infill</dt><dd>20% chassis, solid wedge, forks and drum</dd></div>
+          <div><dt>Status</dt><dd>Rebuilding the chassis in PLA+</dd></div>
+        </dl>
       </aside>
     </div>
 
     <div class="gallery">
       <figure>
         <img src="wn-build.jpg" alt="Printed WilliNilli with drum and full-width wedge on a workbench" width="1000" height="1333" loading="lazy">
-        <figcaption>The printed bot with the wedge fitted</figcaption>
+        <figcaption>Fig. 4 · The printed bot with the wedge fitted</figcaption>
       </figure>
       <figure>
         <img src="wn-build-top.jpg" alt="Top-down view of the open electronics bay with battery and wiring" width="1000" height="1333" loading="lazy">
-        <figcaption>Electronics bay, lid off</figcaption>
+        <figcaption>Fig. 5 · Electronics bay, lid off</figcaption>
       </figure>
       <figure class="wide">
-        <img src="wn-team.jpg" alt="Four Plant team members holding WilliNilli in the RoboJackets shop" width="1400" height="1050" loading="lazy">
-        <figcaption>The Plant team with WilliNilli</figcaption>
+        <img src="wn-team.jpg" alt="Four Plant team members holding WilliNilli in the RoboJackets shop" width="1200" height="838" loading="lazy">
+        <figcaption>Fig. 6 · The Plant team with WilliNilli</figcaption>
       </figure>
     </div>
 
@@ -237,6 +239,47 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 700; letter-spacing: -0
       </div>
     </div>
   </article>
+
+  <article class="proj r" id="armin">
+    <div class="plate p-red">
+      <figure>
+        <img src="ara-arm.jpg" alt="Full ARMin arm assembly on its base" width="488" height="1012">
+        <figcaption>Fig. 7 · Full arm assembly</figcaption>
+      </figure>
+      <figure>
+        <img src="ara-finger.jpg" alt="Two-joint finger assembly" width="787" height="570">
+        <figcaption>Fig. 8 · Finger assembly</figcaption>
+      </figure>
+    </div>
+
+    <div class="title">
+      <h2><span class="num">02</span>ARMin robotic arm</h2>
+      <span class="when">Summer 2026 · Research internship</span>
+    </div>
+
+    <div class="cols">
+      <div>
+        <p>ARMin is a low-cost robotic arm built as a proof of concept for prosthetics. I designed the fingers, researched cheaper materials for upper-arm prosthetics, and printed and assembled the prototype.</p>
+        <p>Each finger has two joints. The links are 3D printed and pinned together with socket-head cap screws, and a tendon pulls the finger closed, which keeps the actuators out of the finger itself. I adapted the same design into separate subassemblies for the index/ring, middle, pinky, and thumb.</p>
+        <p>The full arm is a 3-DOF assembly made of a base that holds the electronics, the bicep, a 2-DOF elbow, the forearm, and the hand.</p>
+        <p class="tools">Onshape · 3D printing · assembly · technical writing</p>
+      </div>
+      <aside class="side">
+        <div class="stat"><strong>97%</strong><span>cheaper than an industry-standard prosthetic</span></div>
+        <div class="stat"><strong>21 pages</strong><span>research report on low-cost prosthetic materials</span></div>
+        <div class="stat"><strong>Best Poster</strong><span>STEM C² Conference</span></div>
+      </aside>
+    </div>
+  </article>
+
+  <footer class="foot">
+    <span>Tristan Vallestero · Atlanta, GA · Updated December 2026</span>
+    <nav aria-label="Contact">
+      <a href="mailto:tvallestero3@gatech.edu">Email</a>
+      <a href="https://www.linkedin.com/in/tristan-vallestero/">LinkedIn</a>
+      <a href="https://github.com/TVallestero">GitHub</a>
+    </nav>
+  </footer>
 </div>
 </body>
 </html>
